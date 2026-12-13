@@ -1,0 +1,19 @@
+name: Agenda de formacion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v6
+      - name: Comprobar archivos
+        run: bash scripts/comprobar.sh
