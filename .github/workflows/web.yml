@@ -27,7 +27,6 @@ jobs:
         if: github.event_name == 'push'
         uses: actions/configure-pages@v5
       - name: Preparar artefacto de Pages
-        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v4
         with:
           path: sitio
