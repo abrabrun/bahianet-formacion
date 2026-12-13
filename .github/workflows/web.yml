@@ -8,6 +8,12 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   validar:
@@ -17,3 +23,23 @@ jobs:
         uses: actions/checkout@v6
       - name: Comprobar archivos
         run: bash scripts/comprobar.sh
+      - name: Configurar Pages
+        if: github.event_name == 'push'
+        uses: actions/configure-pages@v5
+      - name: Preparar artefacto de Pages
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+
+  publicar:
+    if: github.event_name == 'push'
+    needs: validar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
